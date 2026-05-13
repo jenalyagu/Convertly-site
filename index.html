@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertly — Creative Growth Studio</title>
+    <meta name="description"
+        content="Convertly is a creative growth studio specializing in immersive websites, cinematic branding, and AI-era digital experiences that transform how established businesses are perceived.">
+    <meta property="og:title" content="Convertly — Creative Growth Studio">
+    <meta property="og:description"
+        content="We transform how established businesses are perceived online — through cinematic design, immersive web experiences, and AI-era infrastructure built to command the attention your work deserves.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #08080A;
+            --bg1: #0D0D11;
+            --bg2: #131318;
+            --bgc: rgba(255, 255, 255, 0.025);
+            --bdr: rgba(255, 255, 255, 0.07);
+            --bdrh: rgba(255, 255, 255, 0.14);
+            --gold: #C9A96E;
+            --goldlt: #E3C992;
+            --golddim: rgba(201, 169, 110, 0.12);
+            --t1: #F5F3EF;
+            --t2: #9CA3AF;
+            --t3: #4B5563;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --r: 14px;
+            --rl: 22px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.3;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+        }
+
+        /* ─── Type ─── */
+        .d1 {
+            font-size: clamp(2.8rem, 7.5vw, 6.5rem);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.04;
+        }
+
+        .d2 {
+            font-size: clamp(2rem, 4.5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .d3 {
+            font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        .lbl {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .blg {
+            font-size: clamp(1rem, 1.4vw, 1.175rem);
+            line-height: 1.75;
+            color: var(--t2);
+        }
+
+        .bmd {
+            font-size: 0.975rem;
+            line-height: 1.72;
+            color: var(--t2);
+        }
+
+        /* ─── Layout ─── */
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: clamp(5rem, 9vw, 9rem) 0;
+        }
+
+        /* ─── Utils ─── */
+        .gold {
+            background: linear-gradient(135deg, var(--goldlt), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .aline {
+            display: block;
+            width: 36px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 1px;
+            margin-bottom: 1.25rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--bdr) 30%, var(--bdr) 70%, transparent);
+            margin: 0 2rem;
+        }
+
+        /* ─── Buttons ─── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.85rem 1.65rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s var(--ease);
+            font-family: inherit;
+            letter-spacing: -0.01em;
+        }
+
+        .btnp {
+            background: var(--gold);
+            color: #0A0804;
+        }
+
+        .btnp:hover {
+            background: var(--goldlt);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 35px rgba(201, 169, 110, 0.28);
+        }
+
+        .btng {
+            background: transparent;
+            color: var(--t1);
+            border: 1px solid var(--bdrh);
+        }
+
+        .btng:hover {
+            border-color: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .btnlg {
+            padding: 1.05rem 2.1rem;
+            font-size: 0.975rem;
+        }
+
+        /* ─── Nav ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 2.5rem;
+            transition: all 0.45s var(--ease);
+        }
+
+        nav.scrolled {
+            background: rgba(8, 8, 10, 0.88);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            padding: 1rem 2.5rem;
+            border-bottom: 1px solid var(--bdr);
+        }
+
+        .navi {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            color: var(--t1);
+            text-decoration: none;
+        }
+
+        .logo em {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 2.25rem;
+            list-style: none;
+        }
+
+        .navlinks a {
+            font-size: 0.855rem;
+            font-weight: 500;
+            color: var(--t2);
+            text-decoration: none;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .navlinks a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s var(--ease);
+        }
+
+        .navlinks a:hover {
+            color: var(--t1);
+        }
+
+        .navlinks a:hover::after {
+            width: 100%;
+        }
+
+        .navr {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ham {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .ham span {
+            display: block;
+            width: 21px;
+            height: 1.5px;
+            background: var(--t1);
+            border-radius: 2px;
+            transition: all 0.3s var(--ease);
+        }
+
+        /* ─── Mobile menu ─── */
+        .mmenu {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 8, 10, 0.97);
+            backdrop-filter: blur(24px);
+            z-index: 99;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s var(--ease);
+        }
+
+        .mmenu.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mmenu a {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--t1);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .mmenu a:hover {
+            color: var(--gold);
+        }
+
+        /* ─── Hero ─── */
+        #hero {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .herobg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 90% 60% at 50% -10%, rgba(201, 169, 110, 0.07) 0%, transparent 60%), radial-gradient(ellipse 50% 70% at 85% 60%, rgba(79, 142, 247, 0.04) 0%, transparent 50%), var(--bg);
+        }
+
+        .herogrid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 64px 64px;
+            mask-image: radial-gradient(ellipse 75% 75% at 50% 40%, black 10%, transparent 70%);
+            will-change: transform;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .orb1 {
+            width: 700px;
+            height: 700px;
+            top: -250px;
+            left: -150px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.07) 0%, transparent 70%);
+            filter: blur(60px);
+            animation: floatorb 9s ease-in-out infinite;
+        }
+
+        .orb2 {
+            width: 500px;
+            height: 500px;
+            bottom: -80px;
+            right: -80px;
+            background: radial-gradient(circle, rgba(79, 142, 247, 0.05) 0%, transparent 70%);
+            filter: blur(60px);
+            animation: floatorb 13s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatorb {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            50% {
+                transform: translate(24px, -24px) scale(1.04)
+            }
+        }
+
+        .heroc {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 9rem 2rem 6rem;
+        }
+
+        .heropill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.38rem 1rem;
+            border: 1px solid rgba(201, 169, 110, 0.22);
+            border-radius: 100px;
+            background: rgba(201, 169, 110, 0.06);
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: rvup 0.9s var(--ease) 0.2s forwards;
+        }
+
+        .heropill .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: dpulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dpulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.35
+            }
+        }
+
+        .heroh {
+            opacity: 0;
+            animation: rvup 1s var(--ease) 0.4s forwards;
+        }
+
+        .heroh .dim {
+            color: var(--t3);
+        }
+
+        .herosub {
+            max-width: 580px;
+            margin-top: 1.75rem;
+            opacity: 0;
+            animation: rvup 0.9s var(--ease) 0.65s forwards;
+        }
+
+        .heroctas {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+            opacity: 0;
+            animation: rvup 0.8s var(--ease) 0.85s forwards;
+        }
+
+        .scrollind {
+            position: absolute;
+            bottom: 2.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: rvfade 1s var(--ease) 1.6s forwards;
+        }
+
+        .scrollind span {
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--t3);
+        }
+
+        .scrollline {
+            width: 1px;
+            height: 38px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scpulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scpulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+                transform: scaleY(1)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(0.65)
+            }
+        }
+
+        @keyframes rvup {
+            from {
+                opacity: 0;
+                transform: translateY(28px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes rvfade {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        /* ─── Marquee ─── */
+        .mqwrap {
+            padding: 1.75rem 0;
+            border-top: 1px solid var(--bdr);
+            border-bottom: 1px solid var(--bdr);
+            background: rgba(255, 255, 255, 0.01);
+            overflow: hidden;
+        }
+
+        .mqtrack {
+            display: flex;
+            gap: 3.5rem;
+            animation: mq 28s linear infinite;
+            width: max-content;
+        }
+
+        .mqitem {
+            flex-shrink: 0;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--t3);
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .mqitem::after {
+            content: '✦';
+            color: var(--gold);
+            opacity: 0.35;
+            font-size: 0.6rem;
+        }
+
+        @keyframes mq {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        /* ─── Scroll reveal ─── */
+        .rv {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dl1 {
+            transition-delay: 0.1s;
+        }
+
+        .dl2 {
+            transition-delay: 0.22s;
+        }
+
+        .dl3 {
+            transition-delay: 0.34s;
+        }
+
+        .dl4 {
+            transition-delay: 0.46s;
+        }
+
+        /* ─── Reality ─── */
+        .rgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .sgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 2.75rem;
+        }
+
+        .scard {
+            padding: 1.6rem;
+            border: 1px solid var(--bdr);
+            border-radius: var(--r);
+            background: var(--bgc);
+            transition: border-color 0.3s;
+        }
+
+        .scard:hover {
+            border-color: var(--bdrh);
+        }
+
+        .snum {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .slbl {
+            font-size: 0.8rem;
+            color: var(--t2);
+            margin-top: 0.4rem;
+            line-height: 1.45;
+        }
+
+        .browser {
+            border-radius: var(--rl);
+            border: 1px solid var(--bdr);
+            background: var(--bg1);
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55);
+        }
+
+        .bbar {
+            padding: 0.7rem 1rem;
+            background: var(--bg2);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            border-bottom: 1px solid var(--bdr);
+        }
+
+        .bdot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .bbody {
+            padding: 1.5rem;
+        }
+
+        .rvis {
+            position: relative;
+        }
+
+        .fbadge {
+            position: absolute;
+            bottom: -1.25rem;
+            right: -1.25rem;
+            background: var(--bg1);
+            border: 1px solid var(--bdr);
+            border-radius: var(--r);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .bico {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        /* ─── Services ─── */
+        .shd {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 5rem;
+        }
+
+        .svgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--bdr);
+            border: 1px solid var(--bdr);
+            border-radius: var(--rl);
+            overflow: hidden;
+        }
+
+        .svcard {
+            padding: 2.75rem;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .svcard::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(201, 169, 110, 0.06) 0%, transparent 55%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .svcard:hover::before {
+            opacity: 1;
+        }
+
+        .svico {
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            background: var(--golddim);
+            border: 1px solid rgba(201, 169, 110, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .svnum {
+            position: absolute;
+            top: 1.75rem;
+            right: 1.75rem;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--t3);
+            letter-spacing: 0.05em;
+        }
+
+        .svtitle {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.875rem;
+        }
+
+        .svdesc {
+            font-size: 0.9rem;
+            line-height: 1.72;
+            color: var(--t2);
+            margin-bottom: 1.4rem;
+        }
+
+        .svlist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .svlist li {
+            font-size: 0.82rem;
+            color: var(--t3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .svcard:hover .svlist li {
+            color: var(--t2);
+        }
+
+        .svlist li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* ─── Transformations ─── */
+        .thd {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 4.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.48rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--bdr);
+            background: transparent;
+            color: var(--t2);
+            transition: all 0.3s var(--ease);
+            font-family: inherit;
+        }
+
+        .tab.a,
+        .tab:hover {
+            background: var(--golddim);
+            border-color: rgba(201, 169, 110, 0.3);
+            color: var(--gold);
+        }
+
+        .tshow {
+            display: none;
+        }
+
+        .tshow.a {
+            display: block;
+            animation: tshow 0.4s var(--ease);
+        }
+
+        @keyframes tshow {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .tsplit {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background: var(--bdr);
+            border: 1px solid var(--bdr);
+            border-radius: var(--rl);
+            overflow: hidden;
+        }
+
+        .tpanel {
+            background: var(--bg1);
+            position: relative;
+        }
+
+        .tplbl {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            padding: 0.3rem 0.7rem;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .lblb {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--t3);
+            border: 1px solid var(--bdr);
+        }
+
+        .lbla {
+            background: rgba(201, 169, 110, 0.14);
+            color: var(--gold);
+            border: 1px solid rgba(201, 169, 110, 0.25);
+        }
+
+        .tmock {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .tmockb {
+            background: #111116;
+            padding: 2.5rem 1.5rem 1.5rem;
+        }
+
+        .tmockaf {
+            background: linear-gradient(135deg, #0D0D11 0%, #131318 100%);
+            padding: 2.5rem 1.5rem 1.5rem;
+        }
+
+        .tinfo {
+            padding: 2.25rem;
+        }
+
+        .tind {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .ttit {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.875rem;
+        }
+
+        .tdsc {
+            font-size: 0.875rem;
+            line-height: 1.72;
+            color: var(--t2);
+        }
+
+        .tmeta {
+            display: flex;
+            gap: 1.75rem;
+            margin-top: 1.4rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid var(--bdr);
+            flex-wrap: wrap;
+        }
+
+        .tmv {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--gold);
+        }
+
+        .tmk {
+            font-size: 0.7rem;
+            color: var(--t3);
+            margin-top: 2px;
+        }
+
+        /* Mockup parts */
+        .mb {
+            border-radius: 4px;
+        }
+
+        .mbar {
+            height: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            margin-bottom: 0.875rem;
+            border-radius: 4px;
+        }
+
+        .mbarn {
+            height: 30px;
+            background: rgba(201, 169, 110, 0.06);
+            margin-bottom: 0.875rem;
+            border-radius: 6px;
+            border: 1px solid rgba(201, 169, 110, 0.08);
+            display: flex;
+            align-items: center;
+            padding: 0 0.75rem;
+        }
+
+        .mbarn::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.65;
+            flex-shrink: 0;
+            margin-right: 0.45rem;
+        }
+
+        .mbarn::after {
+            content: '';
+            height: 8px;
+            width: 110px;
+            background: rgba(201, 169, 110, 0.15);
+            border-radius: 2px;
+        }
+
+        .mhero {
+            height: 90px;
+            border-radius: 6px;
+            margin-bottom: 0.875rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0 1rem;
+        }
+
+        .mhb {
+            background: linear-gradient(135deg, #1e1e28, #252838);
+        }
+
+        .mha {
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.1), rgba(79, 142, 247, 0.05));
+            border: 1px solid rgba(201, 169, 110, 0.14);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mha::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 70% 40%, rgba(201, 169, 110, 0.08), transparent 55%);
+        }
+
+        .mrow3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 0.875rem;
+        }
+
+        .mrow2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 0.875rem;
+        }
+
+        .mblk {
+            height: 52px;
+            background: rgba(255, 255, 255, 0.035);
+            border-radius: 4px;
+        }
+
+        .mblkg {
+            height: 58px;
+            background: rgba(201, 169, 110, 0.04);
+            border-radius: 8px;
+            border: 1px solid rgba(201, 169, 110, 0.08);
+        }
+
+        .mln {
+            height: 9px;
+            border-radius: 2px;
+            margin-bottom: 5px;
+        }
+
+        .mlno {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .mlnos {
+            background: rgba(255, 255, 255, 0.04);
+            width: 72%;
+        }
+
+        .mlna {
+            background: linear-gradient(90deg, rgba(201, 169, 110, 0.2), rgba(201, 169, 110, 0.07));
+            width: 88%;
+        }
+
+        .mlnas {
+            background: rgba(255, 255, 255, 0.06);
+            width: 60%;
+        }
+
+        .mtxo {
+            width: 65%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 2px;
+        }
+
+        .mtxn {
+            width: 72%;
+            height: 11px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1));
+            border-radius: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mctao {
+            width: 80px;
+            height: 22px;
+            background: rgba(100, 120, 200, 0.25);
+            border-radius: 3px;
+        }
+
+        .mctan {
+            display: flex;
+            gap: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .mctan s {
+            width: 58px;
+            height: 19px;
+            background: var(--gold);
+            border-radius: 100px;
+            opacity: 0.85;
+            display: block;
+        }
+
+        .mctan i {
+            width: 48px;
+            height: 19px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: block;
+        }
+
+        /* ─── Process ─── */
+        .phd {
+            text-align: center;
+            max-width: 580px;
+            margin: 0 auto 6rem;
+        }
+
+        .psteps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            position: relative;
+        }
+
+        .psteps::before {
+            content: '';
+            position: absolute;
+            top: 2.9rem;
+            left: 12.5%;
+            right: 12.5%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--bdr) 20%, var(--bdr) 80%, transparent);
+        }
+
+        .pstep {
+            text-align: center;
+            padding: 0 1.75rem;
+        }
+
+        .pnw {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 1px solid var(--bdr);
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            transition: all 0.4s var(--ease);
+        }
+
+        .pstep:hover .pnw {
+            border-color: rgba(201, 169, 110, 0.4);
+            background: var(--golddim);
+            box-shadow: 0 0 30px rgba(201, 169, 110, 0.1);
+        }
+
+        .pn {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .pt {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.875rem;
+        }
+
+        .pd {
+            font-size: 0.85rem;
+            line-height: 1.72;
+            color: var(--t2);
+        }
+
+        /* ─── About ─── */
+        .agrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .acard {
+            background: var(--bg1);
+            border: 1px solid var(--bdr);
+            border-radius: var(--rl);
+            padding: 2.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .acard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .avrow {
+            display: flex;
+            gap: 0.875rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+        }
+
+        .av {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1.5px solid var(--bdr);
+            background: var(--bg2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .avn {
+            font-weight: 700;
+            font-size: 0.92rem;
+            letter-spacing: -0.02em;
+        }
+
+        .avr {
+            font-size: 0.77rem;
+            color: var(--t3);
+            margin-top: 2px;
+        }
+
+        .rtags {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .rtag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.38rem 0.875rem;
+            border-radius: 100px;
+            border: 1px solid var(--bdr);
+            font-size: 0.78rem;
+            color: var(--t2);
+        }
+
+        .rdot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1.75rem;
+        }
+
+        .pill {
+            padding: 0.3rem 0.8rem;
+            border-radius: 100px;
+            font-size: 0.74rem;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--bdr);
+            color: var(--t2);
+        }
+
+        .mrow {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding: 1.5rem;
+            background: var(--bg1);
+            border: 1px solid var(--bdr);
+            border-radius: var(--r);
+            margin-top: 1.25rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mrow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 0% 50%, rgba(201, 169, 110, 0.04), transparent 60%);
+        }
+
+        .met {
+            position: relative;
+        }
+
+        .metv {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--gold);
+        }
+
+        .metk {
+            font-size: 0.72rem;
+            color: var(--t3);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+
+        .vrow {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .vitm {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .vico {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: var(--golddim);
+            border: 1px solid rgba(201, 169, 110, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .vt {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .vd {
+            font-size: 0.82rem;
+            color: var(--t2);
+            line-height: 1.55;
+        }
+
+        /* ─── CTA ─── */
+        #cta {
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ctabg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 65% 65% at 50% 50%, rgba(201, 169, 110, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .ctac {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .ctabtns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2.75rem;
+        }
+
+        .trow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2.75rem;
+            flex-wrap: wrap;
+        }
+
+        .titem {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.8rem;
+            color: var(--t3);
+        }
+
+        .titem::before {
+            content: '✓';
+            color: var(--gold);
+        }
+
+        /* ─── Footer ─── */
+        footer {
+            padding: 2.75rem 2.5rem;
+            border-top: 1px solid var(--bdr);
+        }
+
+        .footi {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footlinks {
+            display: flex;
+            gap: 1.75rem;
+            list-style: none;
+        }
+
+        .footlinks a {
+            font-size: 0.82rem;
+            color: var(--t3);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footlinks a:hover {
+            color: var(--t2);
+        }
+
+        .footcopy {
+            font-size: 0.78rem;
+            color: var(--t3);
+        }
+
+        /* ─── Scrollbar ─── */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--bg2);
+            border-radius: 3px;
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width:900px) {
+
+            .navlinks,
+            .navr .btn {
+                display: none;
+            }
+
+            .ham {
+                display: flex;
+            }
+
+            .rgrid,
+            .agrid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .svgrid {
+                grid-template-columns: 1fr;
+            }
+
+            .tsplit {
+                grid-template-columns: 1fr;
+            }
+
+            .psteps {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+
+            .psteps::before {
+                display: none;
+            }
+
+            .rvis {
+                display: none;
+            }
+        }
+
+        @media (max-width:540px) {
+            .sgrid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .psteps {
+                grid-template-columns: 1fr;
+            }
+
+            .heroctas,
+            .ctabtns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .ctabtns {
+                align-items: center;
+            }
+
+            .tmock {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile menu -->
+    <div class="mmenu" id="mmenu">
+        <a href="#services" onclick="closeMob()">Services</a>
+        <a href="#transformations" onclick="closeMob()">Work</a>
+        <a href="#process" onclick="closeMob()">Process</a>
+        <a href="#about" onclick="closeMob()">About</a>
+        <a href="#cta" class="btn btnp" onclick="closeMob()" style="margin-top:0.5rem;">Start a Conversation</a>
+    </div>
+
+    <!-- Nav -->
+    <nav id="nav">
+        <div class="navi">
+            <a href="#" class="logo">Convert<em>ly</em></a>
+            <ul class="navlinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#transformations">Work</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="navr">
+                <a href="#cta" class="btn btng" style="font-size:0.82rem;padding:0.65rem 1.35rem;">Book a Call</a>
+                <div class="ham" id="ham" onclick="toggleMob()"><span></span><span></span><span></span></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ════════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════ -->
+    <section id="hero">
+        <div class="herobg"></div>
+        <div class="herogrid" id="hgrid"></div>
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+
+        <div class="heroc">
+            <div class="heropill">
+                <div class="dot"></div>
+                <span class="lbl" style="font-size:0.68rem;">Creative Growth Studio</span>
+            </div>
+
+            <h1 class="heroh d1">
+                First Impressions<br>
+                <span class="dim">Don't Get Second Chances.</span>
+            </h1>
+
+            <p class="blg herosub">
+                We transform how established businesses are perceived online — through cinematic design, immersive web experiences, and AI-era infrastructure built to command the attention your business deserves.
+            </p>
+
+            <div class="heroctas">
+                <a href="#transformations" class="btn btnp">See Transformations →</a>
+                <a href="#cta" class="btn btng">Begin the Conversation</a>
+            </div>
+        </div>
+
+        <div class="scrollind">
+            <span>Scroll</span>
+            <div class="scrollline"></div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="mqwrap">
+        <div class="mqtrack">
+            <span class="mqitem">Immersive Web Experiences</span>
+            <span class="mqitem">Cinematic Brand Identity</span>
+            <span class="mqitem">AI-Era Visibility</span>
+            <span class="mqitem">Perception Design</span>
+            <span class="mqitem">Conversion Architecture</span>
+            <span class="mqitem">Visual Storytelling</span>
+            <span class="mqitem">Intelligent Automation</span>
+            <span class="mqitem">Immersive Web Experiences</span>
+            <span class="mqitem">Cinematic Brand Identity</span>
+            <span class="mqitem">AI-Era Visibility</span>
+            <span class="mqitem">Perception Design</span>
+            <span class="mqitem">Conversion Architecture</span>
+            <span class="mqitem">Visual Storytelling</span>
+            <span class="mqitem">Intelligent Automation</span>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════════════
+     REALITY CHECK
+════════════════════════════════════════════════════════════ -->
+    <section id="reality">
+        <div class="wrap">
+            <div class="rgrid">
+                <div>
+                    <div class="rv"><span class="aline"></span><span class="lbl">The Perception Gap</span></div>
+                    <h2 class="d2 rv dl1" style="margin-top:1rem;">Your Business Has Outgrown the Brand <span
+                            class="gold">Representing It Online.</span></h2>
+                    <p class="blg rv dl2" style="margin-top:1.5rem;">The way buyers discover, evaluate, and trust businesses changed permanently. Perception is formed before a conversation starts — in milliseconds, by details most businesses have never considered. The gap between how you work and how you appear online is quietly costing you the clients you've earned.</p>
+
+                    <div class="sgrid">
+                        <div class="scard rv dl2">
+                            <div class="snum" id="c1">3 sec</div>
+                            <div class="slbl">The moment a visitor decides whether your brand earns their trust — or their exit.</div>
+                        </div>
+                        <div class="scard rv dl3">
+                            <div class="snum" id="c2">68%</div>
+                            <div class="slbl">Of new client journeys now begin with an AI recommendation, not a search engine.</div>
+                        </div>
+                        <div class="scard rv dl3">
+                            <div class="snum" id="c3">40%</div>
+                            <div class="slbl">Of premium clients lost silently to businesses that simply appear more credible online.</div>
+                        </div>
+                        <div class="scard rv dl4">
+                            <div class="snum">7×</div>
+                            <div class="slbl">The performance gap between modern digital infrastructure and the average business website.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rvis rv dl2">
+                    <div class="browser">
+                        <div class="bbar">
+                            <div class="bdot" style="background:#FF5F57"></div>
+                            <div class="bdot" style="background:#FEBC2E"></div>
+                            <div class="bdot" style="background:#28C840"></div>
+                            <div
+                                style="flex:1;margin-left:0.5rem;height:20px;background:rgba(255,255,255,0.05);border-radius:4px;">
+                            </div>
+                        </div>
+                        <div class="bbody">
+                            <div
+                                style="height:32px;background:rgba(255,255,255,0.04);border-radius:5px;margin-bottom:1rem;">
+                            </div>
+                            <div
+                                style="height:130px;background:linear-gradient(135deg,#1e1e28,#252838);border-radius:7px;margin-bottom:1rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:1rem;">
+                                <div
+                                    style="font-size:0.55rem;color:rgba(255,255,255,0.2);letter-spacing:0.06em;font-weight:700;">
+                                    DR. SMITH FAMILY DENTISTRY</div>
+                                <div style="width:65%;height:9px;background:rgba(255,255,255,0.1);border-radius:2px;">
+                                </div>
+                                <div
+                                    style="width:80px;height:24px;background:rgba(100,120,200,0.28);border-radius:4px;margin-top:4px;font-size:0.5rem;color:rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center;font-weight:600;">
+                                    Call Us</div>
+                            </div>
+                            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:1rem;">
+                                <div
+                                    style="height:60px;background:rgba(255,255,255,0.03);border-radius:4px;border:1px solid rgba(255,255,255,0.04);">
+                                </div>
+                                <div
+                                    style="height:60px;background:rgba(255,255,255,0.03);border-radius:4px;border:1px solid rgba(255,255,255,0.04);">
+                                </div>
+                                <div
+                                    style="height:60px;background:rgba(255,255,255,0.03);border-radius:4px;border:1px solid rgba(255,255,255,0.04);">
+                                </div>
+                            </div>
+                            <div
+                                style="height:9px;background:rgba(255,255,255,0.06);border-radius:2px;margin-bottom:5px;">
+                            </div>
+                            <div
+                                style="height:9px;background:rgba(255,255,255,0.04);border-radius:2px;width:78%;margin-bottom:1.25rem;">
+                            </div>
+                            <div
+                                style="padding:1rem;background:rgba(255,255,255,0.02);border-radius:7px;border:1px solid rgba(255,255,255,0.05);">
+                                <div style="display:flex;align-items:center;gap:0.75rem;">
+                                    <div
+                                        style="width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.06);flex-shrink:0;">
+                                    </div>
+                                    <div>
+                                        <div
+                                            style="height:7px;width:75px;background:rgba(255,255,255,0.08);border-radius:2px;margin-bottom:4px;">
+                                        </div>
+                                        <div
+                                            style="height:6px;width:50px;background:rgba(255,255,255,0.04);border-radius:2px;">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fbadge">
+                        <div class="bico">⚠️</div>
+                        <div>
+                            <div style="font-size:0.78rem;font-weight:600;">Invisible to Who Matters Most</div>
+                            <div style="font-size:0.68rem;color:var(--t3);margin-top:2px;">Trust is lost before contact is made</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════════════════════════════════
+     SERVICES
+════════════════════════════════════════════════════════════ -->
+    <section id="services">
+        <div class="wrap">
+            <div class="shd">
+                <div class="rv"><span class="aline" style="margin:0 auto 1.25rem;"></span><span class="lbl">What We
+                        Build</span></div>
+                <h2 class="d2 rv dl1" style="margin-top:1rem;">We Don't Build Websites.<br>We Build Perceptions.</h2>
+                <p class="blg rv dl2" style="margin-top:1rem;">Every project begins with a single question: how should your business feel to the person encountering it for the first time? The answer shapes every decision we make.</p>
+            </div>
+
+            <div class="svgrid rv">
+                <div class="svcard" onmousemove="spot(event,this)">
+                    <span class="svnum">01</span>
+                    <div class="svico">🌐</div>
+                    <h3 class="svtitle">Immersive Web Experiences</h3>
+                    <p class="svdesc">Your website is the first — and most permanent — impression your brand makes. We design and engineer digital experiences that communicate credibility instantly, perform flawlessly, and convert the right visitors into the right conversations.</p>
+                    <ul class="svlist">
+                        <li>Conversion-led design architecture</li>
+                        <li>Performance-engineered for speed and precision</li>
+                        <li>AI-native content infrastructure</li>
+                        <li>Structured data &amp; semantic authority</li>
+                        <li>Mobile-first, accessibility-forward</li>
+                    </ul>
+                </div>
+
+                <div class="svcard" onmousemove="spot(event,this)">
+                    <span class="svnum">02</span>
+                    <div class="svico">🤖</div>
+                    <h3 class="svtitle">AI Search Presence</h3>
+                    <p class="svdesc">When someone asks ChatGPT to recommend the best in your category and your city — you should be the answer. We build the content and technical authority that earns your business a visible, trusted place in AI-era discovery.</p>
+                    <ul class="svlist">
+                        <li>Answer Engine Optimization (AEO)</li>
+                        <li>AI citation &amp; authority architecture</li>
+                        <li>Authority content systems</li>
+                        <li>Structured data implementation</li>
+                        <li>AI search positioning strategy</li>
+                    </ul>
+                </div>
+
+                <div class="svcard" onmousemove="spot(event,this)">
+                    <span class="svnum">03</span>
+                    <div class="svico">⚡</div>
+                    <h3 class="svtitle">Intelligent Automation</h3>
+                    <p class="svdesc">The best client experience begins long before the first meeting. We engineer intelligent automation that nurtures, follows up, and converts — so every lead is handled with precision, and nothing is left to chance.</p>
+                    <ul class="svlist">
+                        <li>Lead nurture sequences</li>
+                        <li>CRM integration &amp; automation</li>
+                        <li>Appointment booking systems</li>
+                        <li>Review generation workflows</li>
+                        <li>AI-assisted communication tools</li>
+                    </ul>
+                </div>
+
+                <div class="svcard" onmousemove="spot(event,this)">
+                    <span class="svnum">04</span>
+                    <div class="svico">🎬</div>
+                    <h3 class="svtitle">Cinematic Brand Production</h3>
+                    <p class="svdesc">Trust is communicated visually, before a word is read. We produce cinematic brand content that declares your quality immediately — and positions your business in a category your competitors can't easily enter.</p>
+                    <ul class="svlist">
+                        <li>Cinematic video production</li>
+                        <li>Brand identity systems</li>
+                        <li>Photography direction</li>
+                        <li>Visual storytelling strategy</li>
+                        <li>Premium asset creation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════════════════════════════════
+     TRANSFORMATIONS
+════════════════════════════════════════════════════════════ -->
+    <section id="transformations">
+        <div class="wrap">
+            <div class="thd">
+                <div class="rv"><span class="aline" style="margin:0 auto 1.25rem;"></span><span class="lbl">Before &amp;
+                        After</span></div>
+                <h2 class="d2 rv dl1" style="margin-top:1rem;">This Is What Perception <span class="gold">Transformation
+                        Looks Like.</span></h2>
+                <p class="blg rv dl2" style="margin-top:1rem;">Every business here had the reputation. What they were missing was the presence to match it. These concepts show the gap — and what closing it actually looks like.</p>
+            </div>
+
+            <div class="tabs rv dl1">
+                <button class="tab a" onclick="stab('dental',this)">Dental Practice</button>
+                <button class="tab" onclick="stab('medspa',this)">Med Spa</button>
+                <button class="tab" onclick="stab('builder',this)">Construction</button>
+            </div>
+
+            <!-- DENTAL -->
+            <div class="tshow a" id="t-dental">
+                <div class="tsplit">
+                    <div class="tpanel">
+                        <span class="tplbl lblb">Before</span>
+                        <div class="tmock tmockb">
+                            <div class="mbar"></div>
+                            <div class="mhero mhb">
+                                <div class="mtxo"></div>
+                                <div class="mctao" style="margin-top:4px;"></div>
+                            </div>
+                            <div class="mrow3">
+                                <div class="mblk"></div>
+                                <div class="mblk"></div>
+                                <div class="mblk"></div>
+                            </div>
+                            <div class="mln mlno"></div>
+                            <div class="mln mlnos"></div>
+                        </div>
+                        <div class="tinfo">
+                            <div class="tind">Dental Practice</div>
+                            <div class="ttit">Two Decades of Excellence. A Decade Behind Online.</div>
+                            <p class="tdsc">A respected practice with loyal patients and genuine clinical expertise — invisible to the patients searching right now. No trust signals. No seamless booking. No AI presence. New patients choose whoever looks better.</p>
+                        </div>
+                    </div>
+                    <div class="tpanel">
+                        <span class="tplbl lbla">After</span>
+                        <div class="tmock tmockaf">
+                            <div class="mbarn"></div>
+                            <div class="mhero mha">
+                                <div class="mtxn"></div>
+                                <div class="mctan"><s></s><i></i></div>
+                            </div>
+                            <div class="mrow2">
+                                <div class="mblkg"></div>
+                                <div class="mblkg"></div>
+                            </div>
+                            <div class="mln mlna"></div>
+                            <div class="mln mlnas"></div>
+                        </div>
+                        <div class="tinfo">
+                            <div class="tind">Dental Practice</div>
+                            <div class="ttit">The Practice That Earns Trust Before the Appointment.</div>
+                            <p class="tdsc">A premium digital presence that communicates clinical excellence at a glance. AI search visibility, frictionless online booking, automated patient communication, and cinematic brand visuals that convert first impressions into full schedules.</p>
+                            <div class="tmeta">
+                                <div>
+                                    <div class="tmv">3×</div>
+                                    <div class="tmk">New patient inquiries</div>
+                                </div>
+                                <div>
+                                    <div class="tmv">AI</div>
+                                    <div class="tmk">Search visibility</div>
+                                </div>
+                                <div>
+                                    <div class="tmv">Auto</div>
+                                    <div class="tmk">Follow-up system</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MED SPA -->
+            <div class="tshow" id="t-medspa">
+                <div class="tsplit">
+                    <div class="tpanel">
+                        <span class="tplbl lblb">Before</span>
+                        <div class="tmock tmockb">
+                            <div class="mbar"></div>
+                            <div
+                                style="height:90px;background:linear-gradient(135deg,#1a1a22,#222232);border-radius:6px;margin-bottom:0.875rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:0 1rem;">
+                                <div style="font-size:0.5rem;color:rgba(255,255,255,0.2);letter-spacing:0.07em;">BLISS
+                                    MED SPA &amp; WELLNESS</div>
+                                <div style="width:55%;height:8px;background:rgba(255,255,255,0.07);border-radius:2px;">
+                                </div>
+                            </div>
+                            <div class="mrow2">
+                                <div class="mblk"></div>
+                                <div class="mblk"></div>
+                            </div>
+                            <div class="mln mlno"></div>
+                            <div class="mln mlnos"></div>
+                        </div>
+                        <div class="tinfo">
+                            <div class="tind">Med Spa</div>
+                            <div class="ttit">Luxury Treatments. Discount-Brand Presence.</div>
+                            <p class="tdsc">Clinical-level aesthetics delivered with care and expertise — undermined by a website that communicates none of it. The visual mismatch costs them every client who judges before they book.</p>
+                        </div>
+                    </div>
+                    <div class="tpanel">
+                        <span class="tplbl lbla">After</span>
+                        <div class="tmock tmockaf">
+                            <div class="mbarn"></div>
+                            <div
+                                style="height:90px;background:linear-gradient(135deg,rgba(180,140,100,0.14),rgba(201,169,110,0.05));border-radius:10px;margin-bottom:0.875rem;border:1px solid rgba(201,169,110,0.15);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;position:relative;overflow:hidden;padding:0 1rem;">
+                                <div
+                                    style="position:absolute;inset:0;background:radial-gradient(circle at 30% 50%,rgba(201,169,110,0.09),transparent 55%);">
+                                </div>
+                                <div
+                                    style="font-size:0.55rem;color:var(--gold);letter-spacing:0.14em;font-weight:700;position:relative;">
+                                    LUMIÈRE AESTHETICS</div>
+                                <div
+                                    style="width:72%;height:10px;background:linear-gradient(90deg,rgba(255,255,255,0.22),rgba(255,255,255,0.08));border-radius:2px;position:relative;">
+                                </div>
+                                <div
+                                    style="width:65px;height:18px;background:linear-gradient(135deg,rgba(201,169,110,0.85),rgba(201,169,110,0.55));border-radius:100px;position:relative;">
+                                </div>
+                            </div>
+                            <div class="mrow3">
+                                <div class="mblkg"></div>
+                                <div class="mblkg"></div>
+                                <div class="mblkg"></div>
+                            </div>
+                            <div class="mln mlna"></div>
+                            <div class="mln mlnas"></div>
+                        </div>
+                        <div class="tinfo">
+                            <div class="tind">Med Spa</div>
+                            <div class="ttit">The Aesthetic Experience Begins the Moment They Arrive.</div>
+                            <p class="tdsc">A cinematic brand world that communicates luxury before a word is read. Editorial visual identity, immersive web architecture, automated consultation booking, and AI search positioning that makes them the clear choice in their market.</p>
+                            <div class="tmeta">
+                                <div>
+                                    <div class="tmv">2.4×</div>
+                                    <div class="tmk">Consultation bookings</div>
+                                </div>
+                                <div>
+                                    <div class="tmv">+65%</div>
+                                    <div class="tmk">Average ticket value</div>
+                                </div>
+                                <div>
+                                    <div class="tmv">#1</div>
+                                    <div class="tmk">AI search presence</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUILDER -->
+            <div class="tshow" id="t-builder">
+                <div class="tsplit">
+                    <div class="tpanel">
+                        <span class="tplbl lblb">Before</span>
+                        <div class="tmock tmockb">
+                            <div class="mbar"></div>
+                            <div
+                                style="height:90px;background:linear-gradient(135deg,#1c1c22,#242430);border-radius:6px;margin-bottom:0.875rem;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0 1rem;">
+                                <div
+                                    style="font-size:0.5rem;color:rgba(255,255,255,0.18);letter-spacing:0.04em;text-align:center;">
+                                    ACME CONSTRUCTION &amp; REMODELING LLC</div>
+                                <div style="font-size:0.45rem;color:rgba(255,255,255,0.1);">Licensed &amp; Insured ·
+                                    Free Estimates · Call Today</div>
+                            </div>
+                            <div class="mrow3">
+                                <div class="mblk" style="height:44px;"></div>
+                                <div class="mblk" style="height:44px;"></div>
+                                <div class="mblk" style="height:44px;"></div>
+                            </div>
+                            <div class="mln mlno"></div>
+                            <div class="mln mlnos"></div>
+                        </div>
+                        <div class="tinfo">
+                            <div class="tind">Construction</div>
+                            <div class="ttit">Landmark Projects. An Invisible Brand.</div>
+                            <p class="tdsc">Three decades of defining work, built with precision and pride — and a digital presence that loses bids to less experienced competitors with better websites. Extraordinary craft deserves an equally extraordinary presence.</p>
+                        </div>
+                    </div>
+                    <div class="tpanel">
+                        <span class="tplbl lbla">After</span>
+                        <div class="tmock tmockaf">
+                            <div class="mbarn"></div>
+                            <div
+                                style="height:90px;background:linear-gradient(135deg,rgba(60,60,75,0.45),rgba(28,28,38,0.9));border-radius:10px;margin-bottom:0.875rem;border:1px solid rgba(201,169,110,0.12);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;position:relative;overflow:hidden;padding:0 1rem;">
+                                <div
+                                    style="position:absolute;bottom:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);">
+                                </div>
+                                <div style="font-size:0.58rem;color:var(--gold);letter-spacing:0.12em;font-weight:800;">
+                                    STONERIDGE BUILD</div>
+                                <div
+                                    style="width:78%;height:9px;background:linear-gradient(90deg,rgba(255,255,255,0.22),rgba(255,255,255,0.08));border-radius:2px;">
+                                </div>
+                                <div style="display:flex;gap:5px;"><span
+                                        style="width:55px;height:17px;background:var(--gold);border-radius:100px;opacity:0.85;display:block;"></span><span
+                                        style="width:44px;height:17px;background:rgba(255,255,255,0.06);border-radius:100px;border:1px solid rgba(255,255,255,0.1);display:block;"></span>
+                                </div>
+                            </div>
+                            <div class="mrow2">
+                                <div class="mblkg" style="height:65px;"></div>
+                                <div class="mblkg" style="height:65px;"></div>
+                            </div>
+                            <div class="mln mlna"></div>
+                            <div class="mln mlnas"></div>
+                        </div>
+                        <div class="tinfo">
+                            <div class="tind">Construction</div>
+                            <div class="ttit">The Portfolio That Wins Before the Pitch.</div>
+                            <p class="tdsc">Cinematic project documentation that captures the scale and precision of their work. AI search authority, intelligent lead qualification, and a brand presence that commands the premium pricing their expertise has always deserved.</p>
+                            <div class="tmeta">
+                                <div>
+                                    <div class="tmv">4×</div>
+                                    <div class="tmk">Qualified lead volume</div>
+                                </div>
+                                <div>
+                                    <div class="tmv">+40%</div>
+                                    <div class="tmk">Average project value</div>
+                                </div>
+                                <div>
+                                    <div class="tmv">↑</div>
+                                    <div class="tmk">Bid win rate</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════════════════════════ -->
+    <section id="process">
+        <div class="wrap">
+            <div class="phd">
+                <div class="rv"><span class="aline" style="margin:0 auto 1.25rem;"></span><span class="lbl">The
+                        Method</span></div>
+                <h2 class="d2 rv dl1" style="margin-top:1rem;">Every Engagement Is an Architecture.<br>Not a Transaction.</h2>
+                <p class="blg rv dl2" style="margin-top:1rem;">We work deliberately, because permanence requires intention. Each phase compounds — so what we build together keeps performing long after launch.</p>
+            </div>
+
+            <div class="psteps">
+                <div class="pstep rv">
+                    <div class="pnw"><span class="pn">01</span></div>
+                    <h3 class="pt">Discover</h3>
+                    <p class="pd">Before we build anything, we understand everything. Your digital presence, competitive landscape, and the perception gap between how your business actually performs and how it currently appears online.</p>
+                </div>
+                <div class="pstep rv dl1">
+                    <div class="pnw"><span class="pn">02</span></div>
+                    <h3 class="pt">Architect</h3>
+                    <p class="pd">No templates. No borrowed playbooks. We design a precise modernization strategy built around your specific business, your market, and the perception you need to own.</p>
+                </div>
+                <div class="pstep rv dl2">
+                    <div class="pnw"><span class="pn">03</span></div>
+                    <h3 class="pt">Create</h3>
+                    <p class="pd">Vision becomes infrastructure. We design and build with the precision and care each project demands — delivering experiences that perform from the first moment and strengthen over time.</p>
+                </div>
+                <div class="pstep rv dl3">
+                    <div class="pnw"><span class="pn">04</span></div>
+                    <h3 class="pt">Evolve</h3>
+                    <p class="pd">The launch is the beginning. We monitor, refine, and compound — ensuring what we built keeps delivering well beyond day one.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════════════════════════════════
+     ABOUT
+════════════════════════════════════════════════════════════ -->
+    <section id="about">
+        <div class="wrap">
+            <div class="agrid">
+                <div class="rv">
+                    <div class="acard">
+                        <div class="avrow">
+                            <div class="av">✦</div>
+                            <div class="av" style="margin-left:-12px;">✦</div>
+                            <div style="margin-left:0.5rem;">
+                                <div class="avn">The Convertly Studio</div>
+                                <div class="avr">Family-Owned &amp; Principal-Led</div>
+                            </div>
+                        </div>
+                        <div class="rtags">
+                            <div class="rtag">
+                                <div class="rdot"></div>Cinematic Direction &amp; Visual Identity
+                            </div>
+                            <div class="rtag">
+                                <div class="rdot"></div>AI Strategy &amp; Digital Architecture
+                            </div>
+                            <div class="rtag">
+                                <div class="rdot"></div>Conversion Systems &amp; AEO
+                            </div>
+                            <div class="rtag">
+                                <div class="rdot"></div>Experience Engineering
+                            </div>
+                        </div>
+                        <div class="pills">
+                            <span class="pill">Principal-Led</span>
+                            <span class="pill">Boutique Studio</span>
+                            <span class="pill">AI-Era Ready</span>
+                            <span class="pill">Conversion-Forward</span>
+                            <span class="pill">Deeply Specialized</span>
+                        </div>
+                    </div>
+
+                    <div class="mrow">
+                        <div class="met">
+                            <div class="metv">100%</div>
+                            <div class="metk">Senior-level execution<br>on every engagement</div>
+                        </div>
+                        <div class="met">
+                            <div class="metv">Zero</div>
+                            <div class="metk">Account managers<br>between you and your vision</div>
+                        </div>
+                        <div class="met">
+                            <div class="metv">Always</div>
+                            <div class="metk">Owner-led, from<br>first brief to final launch</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="rv"><span class="aline"></span><span class="lbl">The Studio</span></div>
+                    <h2 class="d3 rv dl1" style="margin-top:1rem;">A Studio of Two. <span class="gold">Senior-Level
+                            Everything.</span></h2>
+                    <p class="bmd rv dl2" style="margin-top:1.5rem;">Convertly is a family-owned studio built on the belief that great work requires genuine investment. Every project receives senior-level thinking, creative direction, and technical precision — because that's the only standard we've ever operated by.</p>
+                    <p class="bmd rv dl2" style="margin-top:1rem;">We built Convertly to work differently than an agency — closer to the work, closer to the client, and more invested in the outcome. No handoffs. No queues. Just intentional, owner-led execution on every engagement.</p>
+                    <p class="bmd rv dl3" style="margin-top:1rem;">We work with established businesses — practices, firms, brands — that have built something real, whose digital presence has simply not kept pace. Our work is closing that distance, permanently.</p>
+
+                    <div class="vrow rv dl3">
+                        <div class="vitm">
+                            <div class="vico">⚡</div>
+                            <div>
+                                <div class="vt">No Layers. No Delays.</div>
+                                <div class="vd">No account managers, no middlemen, no game of telephone. Direct access to the people doing the work — faster decisions, clearer thinking, and a partnership that feels like one.</div>
+                            </div>
+                        </div>
+                        <div class="vitm">
+                            <div class="vico">🎯</div>
+                            <div>
+                                <div class="vt">Every Decision Has a Purpose.</div>
+                                <div class="vd">Beautiful work that doesn't perform is decoration. Every design choice, every word, every system we build is tied to a deliberate function and a measurable outcome.</div>
+                            </div>
+                        </div>
+                        <div class="vitm">
+                            <div class="vico">🔮</div>
+                            <div>
+                                <div class="vt">Built for Where Things Are Heading.</div>
+                                <div class="vd">We don't retrofit old frameworks or chase short-term tactics. We build for the infrastructure that will define competitive advantage over the next five years — because that window is already open.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ════════════════════════════════════════════════════════════
+     FINAL CTA
+════════════════════════════════════════════════════════════ -->
+    <section id="cta">
+        <div class="ctabg"></div>
+        <div class="ctac">
+            <div class="rv"><span class="aline" style="margin:0 auto 1.25rem;"></span><span class="lbl">Let's
+                    Begin</span></div>
+            <h2 class="d2 rv dl1" style="margin-top:1rem;">
+                Your Business Already Earned<br>Its Reputation.<br>
+                <span class="gold">Now Let's Show It.</span>
+            </h2>
+            <p class="blg rv dl2" style="margin-top:1.5rem;max-width:520px;margin-left:auto;margin-right:auto;">
+                Thirty minutes. A real conversation about where you are, what's possible, and whether we're the right fit for each other. No pitch. No pressure. Just clarity.
+            </p>
+            <div class="ctabtns rv dl3">
+                <a href="mailto:hello@convertly.studio" class="btn btnp btnlg">Book a Consultation →</a>
+                <a href="#transformations" class="btn btng btnlg">View Transformations</a>
+            </div>
+            <div class="trow rv dl4">
+                <span class="titem">Complimentary 30-minute consultation</span>
+                <span class="titem">No commitment required</span>
+                <span class="titem">Owner-led attention from the very first call</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footi">
+            <a href="#" class="logo">Convert<em>ly</em></a>
+            <ul class="footlinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#transformations">Work</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#cta">Contact</a></li>
+            </ul>
+            <div class="footcopy">© 2025 Convertly. Creative Growth for Modern Businesses.</div>
+        </div>
+    </footer>
+
+    <script>
+        /* Nav scroll */
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), { passive: true });
+
+        /* Hero grid parallax */
+        const hg = document.getElementById('hgrid');
+        window.addEventListener('scroll', () => { hg.style.transform = `translateY(${scrollY * 0.28}px)`; }, { passive: true });
+
+        /* Scroll reveal */
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+        /* Service card spotlight */
+        function spot(e, card) {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+            card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+        }
+
+        /* Tab switching */
+        function stab(id, btn) {
+            document.querySelectorAll('.tshow').forEach(s => s.classList.remove('a'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('a'));
+            document.getElementById('t-' + id).classList.add('a');
+            btn.classList.add('a');
+        }
+
+        /* Mobile menu */
+        let mob = false;
+        function toggleMob() { mob = !mob; document.getElementById('mmenu').classList.toggle('open', mob); document.body.style.overflow = mob ? 'hidden' : ''; }
+        function closeMob() { mob = false; document.getElementById('mmenu').classList.remove('open'); document.body.style.overflow = ''; }
+
+        /* Smooth scroll */
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const t = document.querySelector(a.getAttribute('href'));
+                if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+            });
+        });
+
+        /* Stat counters */
+        function counter(el, end, suffix, dur) {
+            const s = performance.now();
+            (function tick(now) {
+                const p = Math.min((now - s) / dur, 1);
+                const v = end * (1 - Math.pow(1 - p, 3));
+                el.textContent = (end % 1 ? v.toFixed(1) : Math.round(v)) + suffix;
+                if (p < 1) requestAnimationFrame(tick);
+            })(s);
+        }
+        const sg = document.querySelector('.sgrid');
+        if (sg) {
+            const sio = new IntersectionObserver(entries => {
+                if (entries[0].isIntersecting) {
+                    counter(document.getElementById('c1'), 3, ' sec', 1200);
+                    counter(document.getElementById('c2'), 68, '%', 1600);
+                    counter(document.getElementById('c3'), 40, '%', 1400);
+                    sio.disconnect();
+                }
+            }, { threshold: 0.5 });
+            sio.observe(sg);
+        }
+    </script>
+</body>
+
+</html>
